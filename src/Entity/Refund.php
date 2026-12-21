@@ -2,7 +2,6 @@
 
 namespace Contributte\Comgate\Entity;
 
-use Brick\Math\RoundingMode;
 use Brick\Money\Money;
 
 class Refund extends AbstractEntity
@@ -29,7 +28,7 @@ class Refund extends AbstractEntity
 	): self
 	{
 		$p = new static();
-		$p->amount = $money->multipliedBy(100, RoundingMode::Unnecessary)->getAmount()->toInt();
+		$p->amount = $money->multipliedBy(100)->getAmount()->toInt();
 		$p->curr = $money->getCurrency()->getCurrencyCode();
 		$p->transId = $transId;
 		$p->refId = $refId;
