@@ -2,7 +2,6 @@
 
 namespace Contributte\Comgate\Entity;
 
-use Brick\Math\RoundingMode;
 use Brick\Money\Money;
 use Contributte\Comgate\Entity\Codes\CountryCode;
 
@@ -28,7 +27,7 @@ class RecurringPayment extends AbstractPayment
 	{
 		$p = new static();
 		$p->initRecurringId = $initRecurringId;
-		$p->price = $money->multipliedBy(100, RoundingMode::Unnecessary)->getAmount()->toInt();
+		$p->price = $money->multipliedBy(100)->getAmount()->toInt();
 		$p->curr = $money->getCurrency()->getCurrencyCode();
 		$p->label = $label;
 		$p->refId = $refId;
